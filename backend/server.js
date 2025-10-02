@@ -44,6 +44,15 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Routes
+app.get('/', (req, res) => {
+  res.json({ 
+    message: '🍹 Benvenuto in MIXIAMOCI API!',
+    version: '1.0.0',
+    status: 'online',
+    timestamp: new Date().toISOString()
+  });
+});
+
 app.get('/api', (req, res) => {
   res.json({ 
     message: '🍹 Benvenuto in MIXIAMOCI API!',
